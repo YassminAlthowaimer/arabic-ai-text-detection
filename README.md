@@ -63,39 +63,37 @@ The validation-selected neural network achieved 96.89% test accuracy. Linear SVM
 
 ## Repository organization
 
-The following layout assumes the extracted project results are uploaded at the repository root and the executed notebook is placed in `notebooks/`.
-
 ```text
 arabic-ai-text-detection/
-├── notebooks/
-│   └── MSIS822_Arabic_AI_Text_Detection.ipynb
+├── MSIS822_Arabic_AI_Text_Detection.ipynb
 ├── reports/
 │   ├── figures/
-│   ├── presentations/
-│   ├── validation_metrics.csv
-│   ├── test_metrics.csv
-│   ├── feature_importance.csv
-│   └── report_summary.md
-├── docs/
-│   └── data_dictionary.md
-├── requirements.txt
+│   └── CSV experiment results
+├── README.md
 ├── environment.yml
-├── .gitignore
-└── README.md
+└── requirements.txt
 ```
 
-The notebook contains the complete computational workflow. The `data/raw/`, `data/processed/` and `models/` directories are generated when it runs and are excluded from version control because they contain large reproducible artifacts. The final PDF report, presentation and any separately organized Python modules can be added to the repository as they are completed.
+- [Executed Jupyter notebook](MSIS822_Arabic_AI_Text_Detection.ipynb): complete workflow, code and experimental outputs.
+- [Reports](reports/): evaluation metrics, hyperparameter search, feature importance and other experimental results.
+- [Figures](reports/figures/): visualizations of the dataset, linguistic features, model performance and evaluation.
+- [requirements.txt](requirements.txt) and [environment.yml](environment.yml): dependencies for reproducing the experiments.
+
+Large reproducible artifacts, including datasets, embeddings and trained models, are not included in the repository. The notebook generates these artifacts when executed.
 
 ## Reproducing the experiments
 
-1. Clone or download this repository.
-2. Open `notebooks/MSIS822_Arabic_AI_Text_Detection.ipynb` in Google Colab or Jupyter Notebook.
-3. Use a GPU runtime if available (recommended for Arabic grammatical tagging and sentence embedding extraction).
-4. Run the notebook from top to bottom. Its setup cell installs the required NLP packages; the remaining cells acquire the dataset, extract features, train models and save outputs.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YassminAlthowaimer/arabic-ai-text-detection/blob/main/MSIS822_Arabic_AI_Text_Detection.ipynb)
 
-For a local environment, install the recorded dependencies with:
+1. Open the [notebook](MSIS822_Arabic_AI_Text_Detection.ipynb) in Google Colab or Jupyter Notebook.
+2. Select a GPU runtime if available (recommended for Arabic grammatical tagging and sentence embedding extraction).
+3. Run the notebook from top to bottom. The setup cell installs the required NLP packages; subsequent cells acquire the dataset, extract features, train models and save outputs.
+
+For a local environment, clone the repository and install the dependencies:
 
 ```bash
+git clone https://github.com/YassminAlthowaimer/arabic-ai-text-detection.git
+cd arabic-ai-text-detection
 pip install -r requirements.txt
 ```
 
